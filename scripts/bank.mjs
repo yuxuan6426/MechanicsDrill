@@ -6,8 +6,9 @@ const rows = JSON.parse(await read("sources/questions.json"));
 const categories = [
   { id: "2", name: "质点系力学" },
   { id: "3", name: "刚体力学" },
+  { id: "4", name: "转动参考系" },
 ];
-const diagrams = new Set(["3.2", "3.4", "3.30"]);
+const diagrams = new Set(["3.2", "3.4", "3.30", "4.1", "4.2", "4.10"]);
 
 const questions = await Promise.all(
   rows.map(async ({ id, page, ...fields }) => {
@@ -62,7 +63,7 @@ const questions = await Promise.all(
   }),
 );
 const bank = {
-  bankVersion: 2,
+  bankVersion: 3,
   categories,
   rules: (await read("sources/rules.md")).trim(),
   questions,

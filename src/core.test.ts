@@ -7,6 +7,7 @@ import {
   importData,
   initial,
   rate,
+  restoreState,
   start,
   submitAnswer,
   type Config,
@@ -23,7 +24,7 @@ const config: Config = {
 };
 
 describe("mechanics training", () => {
-  it("keeps all 13 source IDs and both chain solutions", () => {
+  it("keeps all 16 source IDs and both chain solutions", () => {
     expect(bank.questions.map((q) => q.id)).toEqual([
       "2.1",
       "2.3",
@@ -38,6 +39,9 @@ describe("mechanics training", () => {
       "3.9",
       "3.10",
       "3.30",
+      "4.1",
+      "4.2",
+      "4.10",
     ]);
     const chain = bank.questions.find((q) => q.id === "2.13")!;
     expect(answer(chain, "primary").solution).toContain("沿链切向列动力学方程");
@@ -47,9 +51,12 @@ describe("mechanics training", () => {
         .flatMap((q) => q.variants)
         .every((v) => !/\\(?:mathbf|boldsymbol|bm)\b/.test(v.solution)),
     ).toBe(true);
-    expect(answer(bank.questions.at(-1)!, "primary").solution).toContain(
-      "\\vec{\\Omega}",
-    );
+    expect(
+      answer(
+        bank.questions.find((q) => q.id === "3.30")!,
+        "primary",
+      ).solution,
+    ).toContain("\\vec{\\Omega}");
   });
 
   it("accepts typographic variants without erasing symbol boundaries", () => {
@@ -79,6 +86,37 @@ describe("mechanics training", () => {
       eligible(wrong, { ...config, filter: "wrong" }).map((q) => q.id),
     ).toEqual(["2.8"]);
     expect(wrong.progress["2.8:common"].due).toBe("2026-11-10");
+  });
+
+  it("adds Chapter 4 to old bundled saves while preserving work in progress", () => {
+    const oldBank = {
+      ...bank,
+      bankVersion: 2,
+      categories: bank.categories.filter((c) => c.id !== "4"),
+      questions: bank.questions.filter((q) => q.categoryId !== "4"),
+    };
+    const previous = start({ ...initial(), bank: oldBank }, config, "2.8");
+    const answered = submitAnswer({
+      ...previous,
+      session: { ...previous.session!, draft: "0" },
+    });
+    const current = start(answered, config, "3.30");
+    const saved = { ...current, session: { ...current.session!, draft: "2" } };
+    const upgraded = importData(JSON.stringify(saved));
+    expect(upgraded).toEqual({ type: "backup", data: { ...saved, bank } });
+    expect(
+      eligible(restoreState(saved), { ...config, category: "4" }).map(
+        (q) => q.id,
+      ),
+    ).toEqual(["4.1", "4.2", "4.10"]);
+  });
+
+  it("keeps imported banks with a different question list", () => {
+    const saved = {
+      ...initial(),
+      bank: { ...bank, bankVersion: 2, questions: [bank.questions[0]] },
+    };
+    expect(restoreState(saved)).toBe(saved);
   });
 
   it("preserves unfinished drafts and rejects unrelated backups", () => {

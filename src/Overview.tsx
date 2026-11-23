@@ -3,6 +3,7 @@ import { streak } from "./StatsDetails";
 const descriptions: Record<string, string> = {
   "2": "质心、动量与角动量、变质量运动。",
   "3": "受力平衡、转动惯量、摩擦与纯滚动。",
+  "4": "速度与加速度合成、科里奥利项与转动系运动方程。",
 };
 export function Overview({
   state,

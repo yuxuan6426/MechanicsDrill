@@ -235,5 +235,62 @@
       "incorrect": "瞬时最高点 $M$ 对地静止，$\\vec v_M=\\vec 0$。",
       "reason": "无滑动条件施加在接触点；最高点的转动速度与轮心速度同向。"
     }
+  },
+  {
+    "id": "4.1",
+    "title": "转动三角形上动点的速度和加速度",
+    "prompt": "等腰直角三角形 $OAB$ 的直角在 $B$，且 $AB=b$。三角形在平面内绕固定点 $O$ 以角速率 $\\omega$ 顺时针转动。点 $P$ 以恒定相对速率由 $A$ 沿 $AB$ 向 $B$ 运动，走完整条边所用的时间等于三角形的转动周期。求 $P$ 位于 $A$ 时的绝对速度和绝对加速度。",
+    "tags": [
+      "速度合成",
+      "加速度合成",
+      "科里奥利加速度"
+    ],
+    "page": "第 200 页",
+    "check": "求相对速率 $u$。请用 `b`、`omega` 和 `pi` 写出表达式。",
+    "expected": "b*omega/(2*pi)",
+    "result": "在图示坐标约定下，$\\vec v_A=b\\omega\\vec e_x-(b\\omega+u)\\vec e_y$，$\\vec a_A=-(b\\omega^2+2\\omega u)\\vec e_x-b\\omega^2\\vec e_y$，其中 $u=b\\omega/(2\\pi)$。",
+    "judgment": {
+      "correct": "$P$ 相对三角形作匀速直线运动，其绝对加速度仍含科里奥利项 $2\\vec\\omega\\times\\vec v_{\\mathrm{rel}}$。",
+      "incorrect": "$P$ 的相对加速度为零，因此绝对加速度只有向心项。",
+      "reason": "$\\vec a_{\\mathrm{rel}}=\\vec 0$，但相对速度非零且随体参考系在转动，科里奥利加速度仍需计入。"
+    }
+  },
+  {
+    "id": "4.2",
+    "title": "旋转直线上保持绝对速率恒定",
+    "prompt": "一条直线在平面内绕固定端点 $O$ 以角速率 $\\omega$ 转动。$t=0$ 时直线与 $Ox$ 方向重合，质点 $P$ 从 $O$ 沿直线向外出发。若质点的绝对速率恒为 $v$，求它沿该直线的运动规律。",
+    "tags": [
+      "速度合成",
+      "极坐标",
+      "微分方程"
+    ],
+    "page": "第 200–201 页",
+    "check": "写出沿直线的有向坐标 $r(t)$。请使用 `v`、`omega`、`t` 和 `sin(...)`，并用 `*` 写乘法。",
+    "expected": "v/omega*sin(omega*t)",
+    "result": "$r(t)=\\dfrac{v}{\\omega}\\sin(\\omega t)$，初始从 $O$ 向外运动。",
+    "judgment": {
+      "correct": "保持绝对速率 $v$ 恒定，须满足 $\\dot r^2+\\omega^2r^2=v^2$。",
+      "incorrect": "保持绝对速率 $v$ 恒定，只须令 $\\dot r=v$。",
+      "reason": "径向相对速度与切向牵连速度垂直，绝对速率的平方等于两个分量的平方和。"
+    }
+  },
+  {
+    "id": "4.10",
+    "title": "转动圆圈上光滑小环的运动方程",
+    "prompt": "半径为 $a$ 的光滑圆圈在水平面内绕圈上固定点 $O$ 以角速率 $\\omega$ 转动。质量为 $m$ 的小环 $M$ 可沿圈滑动。设 $C$ 为圆心，$\\theta$ 为从 $\\overrightarrow{OC}$ 转到 $\\overrightarrow{CM}$ 的有向角，圆圈转向为正。求小环沿圆圈切线方向的运动微分方程。",
+    "tags": [
+      "拉格朗日方程",
+      "惯性力",
+      "微分方程"
+    ],
+    "page": "第 201 页",
+    "check": "写出方程 $\\ddot\\theta+K\\sin\\theta=0$ 中的系数 $K$。请用 `omega` 和 `^` 写出表达式。",
+    "expected": "omega^2",
+    "result": "$\\ddot\\theta+\\omega^2\\sin\\theta=0$。",
+    "judgment": {
+      "correct": "科里奥利力沿圆圈切线的分量为零，沿切线的离心力分量为 $-ma\\omega^2\\sin\\theta$。",
+      "incorrect": "科里奥利力沿圆圈切线的分量为 $-2ma\\omega\\dot\\theta$。",
+      "reason": "相对速度沿圆圈切线，科里奥利力与相对速度垂直。切向加速来自离心力沿切线的投影。"
+    }
   }
 ]

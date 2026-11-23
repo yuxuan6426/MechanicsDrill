@@ -1,5 +1,5 @@
 {
-  "bankVersion": 2,
+  "bankVersion": 3,
   "categories": [
     {
       "id": "2",
@@ -8,6 +8,10 @@
     {
       "id": "3",
       "name": "刚体力学"
+    },
+    {
+      "id": "4",
+      "name": "转动参考系"
     }
   ],
   "rules": "## 考试书写规范\n\n1. **已知与求**：交代研究对象、参考系、坐标正方向、约束和待求量。\n2. **解**：先画受力图或建立运动关系，再写所用定律与分量方程。向量写作 $\\vec F$、$\\vec v$、$\\vec a$ 或 $\\vec\\omega$，单位向量写作 $\\vec e_x$；向量下标跟在箭头外，如 $\\vec v_A$。\n3. **推导**：说明守恒或平衡条件。点积写 $\\vec A\\cdot\\vec B$，叉积写 $\\vec A\\times\\vec B$。分量 $v_x$、大小 $v$、转动惯量 $I$ 等标量无箭头。\n4. **答**：集中写出结果，注明方向、单位或适用条件。\n5. **自查**：比较等价表达式、极限和量纲。输入速刷只匹配指定关键结果，完整推导请用阅卷要点自评。",
@@ -419,6 +423,102 @@
         {
           "id": "common",
           "solution": "## 已知与求\n\n碾轮边缘沿水平面作纯滚动；轮的水平轴以匀角速度 $\\omega$ 绕铅垂轴 $OB$ 转动。已知 $OA=c$、$OB=b$。求轮上瞬时最高点 $M$ 的速度及加速度的量值。\n\n## 解\n\n由图可知，轮心 $A$ 到水平桌面的高度等于碾轮半径；该高度为 $OB=b$，因此\n$AP=AM=b$。\n\n**（1）建立柱坐标单位矢量并分析轮心运动。**\n\n取竖直向上为 $\\vec{e}_z$，由 $O$ 指向轮心 $A$ 的水平方向为 $\\vec{e}_r$，并定义\n\n$$\n\\vec{e}_\\varphi=\\vec{e}_z\\times\\vec{e}_r.\n$$\n\n三者构成右手正交基。由于 $OA=c$，且轮轴绕竖直轴以角速度 $\\omega$ 匀速转动，轮心 $A$ 作半径为 $c$ 的水平圆周运动：\n\n$$\n\\vec{v}_A=c\\omega\\vec{e}_\\varphi,\n\\qquad\n\\vec{a}_A=-c\\omega^2\\vec{e}_r.\n$$\n\n**（2）由纯滚动条件求轮的自转角速度。**\n\n轮的总角速度由轴线随竖直轴转动的角速度和轮绕自身水平轴的自转角速度组成。设后者为 $\\Omega_s$，则\n\n$$\n\\vec{\\Omega}=\\omega\\vec{e}_z+\\Omega_s\\vec{e}_r.\n$$\n\n设轮缘与水平面的瞬时接触点为 $P$。由于轮半径为 $b$，有\n\n$$\n\\vec{r}_{AP}=-b\\vec{e}_z.\n$$\n\n纯滚动意味着接触点相对地面瞬时静止，即\n\n$$\n\\vec{v}_P\n=\\vec{v}_A+\\vec{\\Omega}\\times\\vec{r}_{AP}\n=\\vec{0}.\n$$\n\n代入并利用 $\\vec{e}_r\\times\\vec{e}_z=-\\vec{e}_\\varphi$，得\n\n$$\n(c\\omega+b\\Omega_s)\\vec{e}_\\varphi=\\vec{0},\n$$\n\n所以\n\n$$\n\\Omega_s=-\\frac{c\\omega}{b},\n\\qquad\n\\vec{\\Omega}\n=\\omega\\vec{e}_z-\\frac{c\\omega}{b}\\vec{e}_r.\n$$\n\n**（3）求最高点 $M$ 的速度。**\n\n瞬时最高点满足\n\n$$\n\\vec{r}_{AM}=b\\vec{e}_z.\n$$\n\n由刚体速度公式，\n\n$$\n\\begin{aligned}\n\\vec{v}_M\n&=\\vec{v}_A+\\vec{\\Omega}\\times\\vec{r}_{AM}\\\\\n&=c\\omega\\vec{e}_\\varphi\n+\\left(\\omega\\vec{e}_z-\\frac{c\\omega}{b}\\vec{e}_r\\right)\n\\times b\\vec{e}_z\\\\\n&=2c\\omega\\vec{e}_\\varphi.\n\\end{aligned}\n$$\n\n因此速度量值为\n\n$$\n\\boxed{v_M=2c\\omega}.\n$$\n\n**（4）求最高点 $M$ 的加速度。**\n\n因为 $\\omega$、$c$、$b$ 均为常量，且\n\n$$\n\\frac{\\mathrm d\\vec{e}_r}{\\mathrm dt}\n=\\omega\\vec{e}_\\varphi,\n$$\n\n所以轮的角加速度为\n\n$$\n\\vec{\\alpha}\n=\\frac{\\mathrm d\\vec{\\Omega}}{\\mathrm dt}\n=-\\frac{c\\omega^2}{b}\\vec{e}_\\varphi.\n$$\n\n由刚体上点的加速度公式，\n\n$$\n\\vec{a}_M\n=\\vec{a}_A\n+\\vec{\\alpha}\\times\\vec{r}_{AM}\n+\\vec{\\Omega}\\times\n(\\vec{\\Omega}\\times\\vec{r}_{AM}).\n$$\n\n各项分别为\n\n$$\n\\vec{a}_A=-c\\omega^2\\vec{e}_r,\n$$\n\n$$\n\\vec{\\alpha}\\times\\vec{r}_{AM}\n=-c\\omega^2\\vec{e}_r,\n$$\n\n以及\n\n$$\n\\vec{\\Omega}\\times\n(\\vec{\\Omega}\\times\\vec{r}_{AM})\n=-c\\omega^2\\vec{e}_r\n-\\frac{c^2\\omega^2}{b}\\vec{e}_z.\n$$\n\n故\n\n$$\n\\vec{a}_M\n=-3c\\omega^2\\vec{e}_r\n-\\frac{c^2\\omega^2}{b}\\vec{e}_z.\n$$\n\n由于 $\\vec{e}_r\\perp\\vec{e}_z$，加速度量值为\n\n$$\n\\begin{aligned}\na_M\n&=\\sqrt{(3c\\omega^2)^2+\n\\left(\\frac{c^2\\omega^2}{b}\\right)^2}\\\\\n&=c\\omega^2\\sqrt{9+\\left(\\frac cb\\right)^2}.\n\\end{aligned}\n$$\n\n因此\n\n$$\n\\boxed{a_M=c\\omega^2\\sqrt{9+\\left(\\frac cb\\right)^2}}.\n$$\n\n## 答\n\n$$\n\\boxed{v_M=2c\\omega},\n\\qquad\n\\boxed{a_M=c\\omega^2\\sqrt{9+\\left(\\frac cb\\right)^2}}.\n$$\n\n与原书第 181 页所列结果一致。\n\n## 阅卷要点\n\n- 轮心 $A$ 作半径为 $c$ 的水平圆周运动，不能把轮心视为静止。\n- 总角速度必须包含轴线绕竖直轴转动的分量 $\\omega\\vec{e}_z$。\n- 纯滚动条件施加于接触点 $P$，即 $\\vec{v}_P=0$。\n- 求加速度时必须保留 $\\vec{\\alpha}\\times\\vec{r}$ 项和向心项 $\\vec{\\Omega}\\times(\\vec{\\Omega}\\times\\vec{r})$。\n- “瞬时最高点”是当前时刻位于最高位置的轮缘质点；不能把每一时刻的最高点误认为同一个质点，再对速度量值直接求导。",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "转动三角形上动点的速度和加速度",
+      "prompt": "等腰直角三角形 $OAB$ 的直角在 $B$，且 $AB=b$。三角形在平面内绕固定点 $O$ 以角速率 $\\omega$ 顺时针转动。点 $P$ 以恒定相对速率由 $A$ 沿 $AB$ 向 $B$ 运动，走完整条边所用的时间等于三角形的转动周期。求 $P$ 位于 $A$ 时的绝对速度和绝对加速度。",
+      "tags": [
+        "速度合成",
+        "加速度合成",
+        "科里奥利加速度"
+      ],
+      "check": "求相对速率 $u$。请用 `b`、`omega` 和 `pi` 写出表达式。",
+      "expected": "b*omega/(2*pi)",
+      "result": "在图示坐标约定下，$\\vec v_A=b\\omega\\vec e_x-(b\\omega+u)\\vec e_y$，$\\vec a_A=-(b\\omega^2+2\\omega u)\\vec e_x-b\\omega^2\\vec e_y$，其中 $u=b\\omega/(2\\pi)$。",
+      "judgment": {
+        "correct": "$P$ 相对三角形作匀速直线运动，其绝对加速度仍含科里奥利项 $2\\vec\\omega\\times\\vec v_{\\mathrm{rel}}$。",
+        "incorrect": "$P$ 的相对加速度为零，因此绝对加速度只有向心项。",
+        "reason": "$\\vec a_{\\mathrm{rel}}=\\vec 0$，但相对速度非零且随体参考系在转动，科里奥利加速度仍需计入。"
+      },
+      "categoryId": "4",
+      "figure": "figures/prompt-4.1.svg",
+      "source": {
+        "section": "第 4 章 · 转动参考系",
+        "page": "第 200 页",
+        "identity": "c2212d370d05349717ad7a7679e7faaa59edefb79244bd80cb46a9241c43dfbb"
+      },
+      "variants": [
+        {
+          "id": "common",
+          "solution": "## 已知与求\n\n等腰直角三角形 $OAB$ 的直角在 $B$，且 $OB=BA=b$。三角形绕固定点 $O$ 在自身平面内以角速率 $\\omega$ 顺时针转动。动点 $P$ 沿三角形的直角边 $AB$ 作匀相对运动，在三角形转一周的时间内走完该边。求 $P$ 位于 $A$ 时的绝对速度与绝对加速度。\n\n## 解\n\n### 1. 建立随体坐标系\n\n取 $\\vec e_x$ 沿 $OB$，$\\vec e_y$ 沿 $BA$，$\\vec e_z=\\vec e_x\\times\\vec e_y$ 出纸面。按图的顺时针转向，$\\vec\\omega=-\\omega\\vec e_z$。教材给出的模长对应相对运动由 $A$ 指向 $B$，因此在 $A$ 有\n\n$$\nT=\\frac{2\\pi}{\\omega},\\qquad u=\\frac{b}{T}=\\frac{b\\omega}{2\\pi},\n$$\n\n$$\n\\vec r_A=b(\\vec e_x+\\vec e_y),\\qquad\n\\vec v_{\\mathrm{rel}}=-u\\vec e_y,\\qquad\n\\vec a_{\\mathrm{rel}}=\\vec 0.\n$$\n\n### 2. 合成绝对速度\n\n固定点 $O$ 无平动，因此\n\n$$\n\\begin{aligned}\n\\vec v_A\n &=\\vec\\omega\\times\\vec r_A+\\vec v_{\\mathrm{rel}}\\\\\n &=b\\omega\\vec e_x-(b\\omega+u)\\vec e_y .\n\\end{aligned}\n$$\n\n### 3. 合成绝对加速度\n\n角速度恒定，欧拉加速度为零。绝对加速度由向心加速度和科里奥利加速度合成。\n\n$$\n\\begin{aligned}\n\\vec a_A\n &=\\vec\\omega\\times(\\vec\\omega\\times\\vec r_A)\n   +2\\vec\\omega\\times\\vec v_{\\mathrm{rel}}\\\\\n &=-(b\\omega^2+2\\omega u)\\vec e_x-b\\omega^2\\vec e_y .\n\\end{aligned}\n$$\n\n## 答\n\n代入 $u=b\\omega/(2\\pi)$，得到\n\n$$\n\\boxed{v_A=\\frac{b\\omega}{2\\pi}\\sqrt{8\\pi^2+4\\pi+1}},\n$$\n\n$$\n\\boxed{a_A=\\frac{b\\omega^2}{\\pi}\\sqrt{2\\pi^2+2\\pi+1}}.\n$$\n\n速度的 $x$ 分量为正、$y$ 分量为负，加速度的两个分量均为负。若同时反转三角形转向和相对运动方向，绝对速度反向，绝对加速度不变。若只反转相对运动方向，速度式中的 $b\\omega+u$ 与加速度式中的 $b\\omega^2+2\\omega u$ 分别变为 $b\\omega-u$ 与 $b\\omega^2-2\\omega u$，模长随之改变。\n\n## 阅卷要点\n\n- 从转动周期得到相对速率，注明 $\\vec\\omega$ 和 $\\vec v_{\\mathrm{rel}}$ 的方向。\n- 在 $A$ 使用 $\\vec r_A=b(\\vec e_x+\\vec e_y)$，正确求两项叉积的方向。\n- 加速度保留系数为 2 的科里奥利项，并分别写出向量分量和模长。",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "旋转直线上保持绝对速率恒定",
+      "prompt": "一条直线在平面内绕固定端点 $O$ 以角速率 $\\omega$ 转动。$t=0$ 时直线与 $Ox$ 方向重合，质点 $P$ 从 $O$ 沿直线向外出发。若质点的绝对速率恒为 $v$，求它沿该直线的运动规律。",
+      "tags": [
+        "速度合成",
+        "极坐标",
+        "微分方程"
+      ],
+      "check": "写出沿直线的有向坐标 $r(t)$。请使用 `v`、`omega`、`t` 和 `sin(...)`，并用 `*` 写乘法。",
+      "expected": "v/omega*sin(omega*t)",
+      "result": "$r(t)=\\dfrac{v}{\\omega}\\sin(\\omega t)$，初始从 $O$ 向外运动。",
+      "judgment": {
+        "correct": "保持绝对速率 $v$ 恒定，须满足 $\\dot r^2+\\omega^2r^2=v^2$。",
+        "incorrect": "保持绝对速率 $v$ 恒定，只须令 $\\dot r=v$。",
+        "reason": "径向相对速度与切向牵连速度垂直，绝对速率的平方等于两个分量的平方和。"
+      },
+      "categoryId": "4",
+      "figure": "figures/prompt-4.2.svg",
+      "source": {
+        "section": "第 4 章 · 转动参考系",
+        "page": "第 200–201 页",
+        "identity": "499dd78efea9c35a108e61534e4fb00f73555dda560a655a37713986e0c945c9"
+      },
+      "variants": [
+        {
+          "id": "common",
+          "solution": "## 已知与求\n\n直线绕固定端点 $O$ 以匀角速度 $\\omega$ 逆时针转动；$t=0$ 时与 $Ox$ 轴重合，质点由 $O$ 沿该直线出发，绝对速率恒为 $v>0$。\n\n求沿旋转直线的有向坐标 $r(t)$。\n\n## 解\n\n### 1. 建立极坐标模型\n\n以 $O$ 为极点，令 $\\varphi(t)=\\omega t$，$r(t)$ 为有向径向坐标。极坐标单位矢量分别为 $\\vec e_r$ 与 $\\vec e_\\varphi$，绝对速度为\n\n$$\n\\vec v=\\dot r\\,\\vec e_r+r\\dot\\varphi\\,\\vec e_\\varphi\n=\\dot r\\,\\vec e_r+\\omega r\\,\\vec e_\\varphi.\n$$\n\n由于 $\\vec e_r\\perp\\vec e_\\varphi$，绝对速率恒定的必要且充分条件为\n\n$$\n\\boxed{\\dot r^2+\\omega^2 r^2=v^2}.\n$$\n\n### 2. 推导径向运动方程\n\n对上式求时间导数，得\n\n$$\n2\\dot r\\bigl(\\ddot r+\\omega^2r\\bigr)=0.\n$$\n\n在 $\\dot r\\ne0$ 的区间，有 $\\ddot r+\\omega^2r=0$；对二阶可微的运动，该式由加速度连续性延伸到转向点。因此\n\n$$\n\\boxed{\\ddot r+\\omega^2r=0}.\n$$\n\n### 3. 代入初始条件\n\n出发时在 $O$ 点，$r(0)=0$；又因出发时沿该直线向外运动，$\\dot r(0)=v$，故方程通解\n\n$$\nr=C_1\\cos\\omega t+C_2\\sin\\omega t\n$$\n\n满足 $C_1=0$、$C_2=v/\\omega$，得到\n\n$$\n\\boxed{\\displaystyle r(t)=\\frac{v}{\\omega}\\sin(\\omega t)}.\n$$\n\n## 答\n\n由解可得\n\n$$\n\\dot r=v\\cos\\omega t,\\qquad \\omega r=v\\sin\\omega t,\n$$\n\n所以 $\\dot r^2+(\\omega r)^2=v^2$ 恒成立。初始阶段 $0\\le t\\le\\pi/(2\\omega)$ 时质点向外运动；此后径向速度变负，沿直线向 $O$ 返回。若“沿直线”允许通过 $O$ 到另一侧，则 $r$ 继续按上述有向公式变化。\n\n### 绝对轨迹核验\n\n换到固定坐标系，\n\n$$\n\\begin{aligned}\nx(t)&=r\\cos\\omega t=\\frac{v}{2\\omega}\\sin 2\\omega t,\\\\\ny(t)&=r\\sin\\omega t=\\frac{v}{2\\omega}(1-\\cos2\\omega t).\n\\end{aligned}\n$$\n\n故绝对轨迹是半径为 $v/(2\\omega)$、圆心为 $(0,v/(2\\omega))$ 的圆，满足 $\\dot x^2+\\dot y^2=v^2$。\n\n## 阅卷要点\n\n- 对正交的径向与切向速度分量分别平方，使用绝对速率恒定条件。\n- 由从 $O$ 向外出发写出 $r(0)=0$ 和 $\\dot r(0)=v$。\n- 区分向外运动的初始阶段和转向后的有向径向坐标。",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "4.10",
+      "title": "转动圆圈上光滑小环的运动方程",
+      "prompt": "半径为 $a$ 的光滑圆圈在水平面内绕圈上固定点 $O$ 以角速率 $\\omega$ 转动。质量为 $m$ 的小环 $M$ 可沿圈滑动。设 $C$ 为圆心，$\\theta$ 为从 $\\overrightarrow{OC}$ 转到 $\\overrightarrow{CM}$ 的有向角，圆圈转向为正。求小环沿圆圈切线方向的运动微分方程。",
+      "tags": [
+        "拉格朗日方程",
+        "惯性力",
+        "微分方程"
+      ],
+      "check": "写出方程 $\\ddot\\theta+K\\sin\\theta=0$ 中的系数 $K$。请用 `omega` 和 `^` 写出表达式。",
+      "expected": "omega^2",
+      "result": "$\\ddot\\theta+\\omega^2\\sin\\theta=0$。",
+      "judgment": {
+        "correct": "科里奥利力沿圆圈切线的分量为零，沿切线的离心力分量为 $-ma\\omega^2\\sin\\theta$。",
+        "incorrect": "科里奥利力沿圆圈切线的分量为 $-2ma\\omega\\dot\\theta$。",
+        "reason": "相对速度沿圆圈切线，科里奥利力与相对速度垂直。切向加速来自离心力沿切线的投影。"
+      },
+      "categoryId": "4",
+      "figure": "figures/prompt-4.10.svg",
+      "source": {
+        "section": "第 4 章 · 转动参考系",
+        "page": "第 201 页",
+        "identity": "1db6554738c704fcef98ba92be558536fbad264134331bce6db9da476ad4dd7a"
+      },
+      "variants": [
+        {
+          "id": "common",
+          "solution": "## 已知与求\n\n光滑圆圈半径为 $a$，处于水平面内，绕圈上一固定点 $O$ 以匀角速 $\\omega$ 转动；质量为 $m$ 的小环可在圆圈上无摩擦滑动。\n\n求小环沿圆圈切线方向的运动微分方程。\n\n## 解\n\n### 1. 选取广义坐标\n\n设圆圈圆心为 $C$，按题图 $OC=a$，令 $\\varphi=\\omega t$。取广义坐标 $\\theta$ 为半径 $\\overrightarrow{CM}$ 相对 $\\overrightarrow{OC}$ 的有向夹角（以圆圈转动方向为正）。在固定 $Oxy$ 平面坐标系内，\n\n$$\n\\begin{aligned}\nx&=a\\cos\\varphi+a\\cos(\\varphi+\\theta),\\\\\ny&=a\\sin\\varphi+a\\sin(\\varphi+\\theta).\n\\end{aligned}\n$$\n\n即位置矢量为\n\n$$\n\\vec r_M=a\\vec e_r(\\varphi)+a\\vec e_r(\\varphi+\\theta).\n$$\n\n### 2. 求绝对速度与动能\n\n对坐标求导，注意 $\\dot\\varphi=\\omega$，有\n\n$$\n\\begin{aligned}\n\\dot x&=-a\\omega\\sin\\varphi-a(\\omega+\\dot\\theta)\\sin(\\varphi+\\theta),\\\\\n\\dot y&=a\\omega\\cos\\varphi+a(\\omega+\\dot\\theta)\\cos(\\varphi+\\theta).\n\\end{aligned}\n$$\n\n两速度分量平方相加，利用夹角公式，得到\n\n$$\n\\dot x^2+\\dot y^2\n=a^2\\left[\\omega^2+(\\omega+\\dot\\theta)^2\n+2\\omega(\\omega+\\dot\\theta)\\cos\\theta\\right].\n$$\n\n小环动能\n\n$$\n\\boxed{T=\\frac{ma^2}{2}\n\\left[\\omega^2+(\\omega+\\dot\\theta)^2\n+2\\omega(\\omega+\\dot\\theta)\\cos\\theta\\right]}.\n$$\n\n圆圈处于水平面内，重力势能为常量；光滑约束力对允许的切向虚位移不做功，故可取 $V=0$，拉格朗日函数 $L=T$。\n\n### 3. 建立拉格朗日方程\n\n广义坐标只有 $\\theta$，其拉格朗日方程为\n\n$$\n\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\partial L}{\\partial\\dot\\theta}\\right)\n-\\frac{\\partial L}{\\partial\\theta}=0.\n$$\n\n分别求导得\n\n$$\n\\begin{aligned}\n\\frac{\\partial L}{\\partial\\dot\\theta}\n&=ma^2\\left[(\\omega+\\dot\\theta)+\\omega\\cos\\theta\\right],\\\\\n\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\partial L}{\\partial\\dot\\theta}\\right)\n&=ma^2\\left(\\ddot\\theta-\\omega\\dot\\theta\\sin\\theta\\right),\\\\\n\\frac{\\partial L}{\\partial\\theta}\n&=-ma^2\\omega(\\omega+\\dot\\theta)\\sin\\theta.\n\\end{aligned}\n$$\n\n代回并整理：\n\n$$\nma^2\\left[\\ddot\\theta-\\omega\\dot\\theta\\sin\\theta\n+\\omega(\\omega+\\dot\\theta)\\sin\\theta\\right]=0.\n$$\n\n其中所有含 $\\omega\\dot\\theta\\sin\\theta$ 的混合项恰好相互抵消。\n\n## 答\n\n最终得到\n\n$$\n\\boxed{\\ddot\\theta+\\omega^2\\sin\\theta=0}.\n$$\n\n$\\theta$ 为 $\\overrightarrow{CM}$ 与 $\\overrightarrow{OC}$ 的有向夹角，结果与教材第 201 页一致。质量 $m$ 与半径 $a$ 消去，符合量纲和光滑约束性质。小振幅近似 $\\sin\\theta\\approx\\theta$ 时，$\\ddot\\theta+\\omega^2\\theta=0$。\n\n### 切向投影核验\n\n在随圆圈转动的参考系中，科里奥利力与相对速度垂直，沿圆圈切线的分量为零。取沿 $\\theta$ 增大方向的单位切向量 $\\vec e_\\theta$，离心力的切向分量为\n\n$$\nm\\omega^2\\,\\vec r_M\\cdot\\vec e_\\theta\n=-ma\\omega^2\\sin\\theta.\n$$\n\n圆圈光滑，切向没有约束力，故 $ma\\ddot\\theta=-ma\\omega^2\\sin\\theta$，与拉格朗日方程的结果一致。\n\n## 阅卷要点\n\n- 以转动点 $O$ 为固定原点，位置式同时计入圆心和小环的运动。\n- 用绝对速度求动能，保留两个切向速度的交叉项。\n- 分别求拉格朗日方程的两项，确认含相对角速度的混合项抵消。",
           "revision": 1
         }
       ]

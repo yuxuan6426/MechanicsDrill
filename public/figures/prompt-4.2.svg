@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 215" role="img" aria-labelledby="title">
+  <title id="title">旋转直线绕 O 逆时针转动，质点 P 沿线运动</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#365c88"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#182e48" stroke-width="2.4">
+    <path d="M54 165L343 46"/>
+    <circle cx="54" cy="165" r="4" fill="#182e48"/>
+    <circle cx="280" cy="72" r="4" fill="#182e48"/>
+  </g>
+  <g stroke="#365c88" fill="none" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M54 165H355"/>
+    <path d="M115 187A65 65 0 0 0 104 123"/>
+  </g>
+  <g fill="#182e48" font-family="serif" font-size="19" font-style="italic">
+    <text x="32" y="181">O</text><text x="344" y="188">x</text>
+    <text x="271" y="61">P</text><text x="127" y="130">ω</text>
+  </g>
+</svg>

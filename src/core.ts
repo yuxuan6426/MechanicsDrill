@@ -160,17 +160,21 @@ export const initial = (): State => ({
 });
 export const STORAGE = "mechanicsdrill.v1";
 export function restoreState(saved: State): State {
+  if (saved.bank.bankVersion >= bank.bankVersion) return saved;
+  // Versions 1 and 2 shipped before Chapter 4 was added.
+  const expected =
+    saved.bank.bankVersion < 3
+      ? bank.questions.filter((q) => q.categoryId !== "4")
+      : bank.questions;
   const bundled =
-    saved.bank.questions.length === bank.questions.length &&
+    saved.bank.questions.length === expected.length &&
     saved.bank.questions.every((q) =>
-      bank.questions.some(
+      expected.some(
         (fresh) =>
           fresh.id === q.id && fresh.source.identity === q.source.identity,
       ),
     );
-  return bundled && saved.bank.bankVersion < bank.bankVersion
-    ? upgradeBank(saved, bank)
-    : saved;
+  return bundled ? upgradeBank(saved, bank) : saved;
 }
 export function load() {
   try {
