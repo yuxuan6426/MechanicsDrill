@@ -24,7 +24,7 @@ const config: Config = {
 };
 
 describe("mechanics training", () => {
-  it("keeps all 16 source IDs and both chain solutions", () => {
+  it("keeps all 18 source IDs and both chain solutions", () => {
     expect(bank.questions.map((q) => q.id)).toEqual([
       "2.1",
       "2.3",
@@ -42,6 +42,8 @@ describe("mechanics training", () => {
       "4.1",
       "4.2",
       "4.10",
+      "5.1",
+      "5.2",
     ]);
     const chain = bank.questions.find((q) => q.id === "2.13")!;
     expect(answer(chain, "primary").solution).toContain("沿链切向列动力学方程");
@@ -92,8 +94,8 @@ describe("mechanics training", () => {
     const oldBank = {
       ...bank,
       bankVersion: 2,
-      categories: bank.categories.filter((c) => c.id !== "4"),
-      questions: bank.questions.filter((q) => q.categoryId !== "4"),
+      categories: bank.categories.filter((c) => Number(c.id) <= 3),
+      questions: bank.questions.filter((q) => Number(q.categoryId) <= 3),
     };
     const previous = start({ ...initial(), bank: oldBank }, config, "2.8");
     const answered = submitAnswer({
@@ -109,6 +111,28 @@ describe("mechanics training", () => {
         (q) => q.id,
       ),
     ).toEqual(["4.1", "4.2", "4.10"]);
+  });
+
+  it("adds assignment 5 to version 3 saves and keeps Chapter 4 drafts", () => {
+    const previousBank = {
+      ...bank,
+      bankVersion: 3,
+      categories: bank.categories.filter((c) => c.id !== "5"),
+      questions: bank.questions.filter((q) => q.categoryId !== "5"),
+    };
+    const previous = start({ ...initial(), bank: previousBank }, config, "2.8");
+    const answered = submitAnswer({
+      ...previous,
+      session: { ...previous.session!, draft: "0" },
+    });
+    const current = start(answered, config, "4.10");
+    const saved = { ...current, session: { ...current.session!, draft: "r" } };
+    expect(restoreState(saved)).toEqual({ ...saved, bank });
+    expect(
+      eligible(restoreState(saved), { ...config, category: "5" }).map(
+        (q) => q.id,
+      ),
+    ).toEqual(["5.1", "5.2"]);
   });
 
   it("keeps imported banks with a different question list", () => {

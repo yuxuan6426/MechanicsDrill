@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="title description">
+  <title id="title">绳悬三球的对称构型</title>
+  <desc id="description">悬绳与竖直方向的夹角为 α，上下球球心连线与竖直方向的夹角为 β。</desc>
+  <style>
+    text { fill: #243944; font: italic 20px Georgia, serif; }
+    .guide { fill: none; stroke: #73868f; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .outline { fill: #f2f6f8; stroke: #315369; stroke-width: 3; }
+    .angle { fill: none; stroke: #b4232c; stroke-width: 2; }
+    .point { fill: #315369; }
+  </style>
+  <path class="guide" d="M 280 28 V 310"/>
+  <path d="M 190 262 L 280 28 L 370 262" fill="none" stroke="#315369" stroke-width="3"/>
+  <circle class="outline" cx="190" cy="262" r="70"/>
+  <circle class="outline" cx="370" cy="262" r="70"/>
+  <circle class="outline" cx="280" cy="184" r="49"/>
+  <path class="guide" d="M 280 184 V 262 H 370 L 280 184"/>
+  <path class="angle" d="M 280 90 A 62 62 0 0 0 302 86 M 280 213 A 29 29 0 0 0 302 203"/>
+  <circle class="point" cx="280" cy="28" r="4"/>
+  <circle class="point" cx="280" cy="184" r="4"/>
+  <circle class="point" cx="190" cy="262" r="4"/>
+  <circle class="point" cx="370" cy="262" r="4"/>
+  <text x="255" y="26">O</text>
+  <text x="288" y="107">α</text>
+  <text x="295" y="228">β</text>
+</svg>

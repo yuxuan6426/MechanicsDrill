@@ -1,5 +1,5 @@
 {
-  "bankVersion": 3,
+  "bankVersion": 4,
   "categories": [
     {
       "id": "2",
@@ -12,6 +12,10 @@
     {
       "id": "4",
       "name": "转动参考系"
+    },
+    {
+      "id": "5",
+      "name": "第五次作业 · 虚功原理"
     }
   ],
   "rules": "## 考试书写规范\n\n1. **已知与求**：交代研究对象、参考系、坐标正方向、约束和待求量。\n2. **解**：先画受力图或建立运动关系，再写所用定律与分量方程。向量写作 $\\vec F$、$\\vec v$、$\\vec a$ 或 $\\vec\\omega$，单位向量写作 $\\vec e_x$；向量下标跟在箭头外，如 $\\vec v_A$。\n3. **推导**：说明守恒或平衡条件。点积写 $\\vec A\\cdot\\vec B$，叉积写 $\\vec A\\times\\vec B$。分量 $v_x$、大小 $v$、转动惯量 $I$ 等标量无箭头。\n4. **答**：集中写出结果，注明方向、单位或适用条件。\n5. **自查**：比较等价表达式、极限和量纲。输入速刷只匹配指定关键结果，完整推导请用阅卷要点自评。",
@@ -519,6 +523,70 @@
         {
           "id": "common",
           "solution": "## 已知与求\n\n光滑圆圈半径为 $a$，处于水平面内，绕圈上一固定点 $O$ 以匀角速 $\\omega$ 转动；质量为 $m$ 的小环可在圆圈上无摩擦滑动。\n\n求小环沿圆圈切线方向的运动微分方程。\n\n## 解\n\n### 1. 选取广义坐标\n\n设圆圈圆心为 $C$，按题图 $OC=a$，令 $\\varphi=\\omega t$。取广义坐标 $\\theta$ 为半径 $\\overrightarrow{CM}$ 相对 $\\overrightarrow{OC}$ 的有向夹角（以圆圈转动方向为正）。在固定 $Oxy$ 平面坐标系内，\n\n$$\n\\begin{aligned}\nx&=a\\cos\\varphi+a\\cos(\\varphi+\\theta),\\\\\ny&=a\\sin\\varphi+a\\sin(\\varphi+\\theta).\n\\end{aligned}\n$$\n\n即位置矢量为\n\n$$\n\\vec r_M=a\\vec e_r(\\varphi)+a\\vec e_r(\\varphi+\\theta).\n$$\n\n### 2. 求绝对速度与动能\n\n对坐标求导，注意 $\\dot\\varphi=\\omega$，有\n\n$$\n\\begin{aligned}\n\\dot x&=-a\\omega\\sin\\varphi-a(\\omega+\\dot\\theta)\\sin(\\varphi+\\theta),\\\\\n\\dot y&=a\\omega\\cos\\varphi+a(\\omega+\\dot\\theta)\\cos(\\varphi+\\theta).\n\\end{aligned}\n$$\n\n两速度分量平方相加，利用夹角公式，得到\n\n$$\n\\dot x^2+\\dot y^2\n=a^2\\left[\\omega^2+(\\omega+\\dot\\theta)^2\n+2\\omega(\\omega+\\dot\\theta)\\cos\\theta\\right].\n$$\n\n小环动能\n\n$$\n\\boxed{T=\\frac{ma^2}{2}\n\\left[\\omega^2+(\\omega+\\dot\\theta)^2\n+2\\omega(\\omega+\\dot\\theta)\\cos\\theta\\right]}.\n$$\n\n圆圈处于水平面内，重力势能为常量；光滑约束力对允许的切向虚位移不做功，故可取 $V=0$，拉格朗日函数 $L=T$。\n\n### 3. 建立拉格朗日方程\n\n广义坐标只有 $\\theta$，其拉格朗日方程为\n\n$$\n\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\partial L}{\\partial\\dot\\theta}\\right)\n-\\frac{\\partial L}{\\partial\\theta}=0.\n$$\n\n分别求导得\n\n$$\n\\begin{aligned}\n\\frac{\\partial L}{\\partial\\dot\\theta}\n&=ma^2\\left[(\\omega+\\dot\\theta)+\\omega\\cos\\theta\\right],\\\\\n\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\partial L}{\\partial\\dot\\theta}\\right)\n&=ma^2\\left(\\ddot\\theta-\\omega\\dot\\theta\\sin\\theta\\right),\\\\\n\\frac{\\partial L}{\\partial\\theta}\n&=-ma^2\\omega(\\omega+\\dot\\theta)\\sin\\theta.\n\\end{aligned}\n$$\n\n代回并整理：\n\n$$\nma^2\\left[\\ddot\\theta-\\omega\\dot\\theta\\sin\\theta\n+\\omega(\\omega+\\dot\\theta)\\sin\\theta\\right]=0.\n$$\n\n其中所有含 $\\omega\\dot\\theta\\sin\\theta$ 的混合项恰好相互抵消。\n\n## 答\n\n最终得到\n\n$$\n\\boxed{\\ddot\\theta+\\omega^2\\sin\\theta=0}.\n$$\n\n$\\theta$ 为 $\\overrightarrow{CM}$ 与 $\\overrightarrow{OC}$ 的有向夹角，结果与教材第 201 页一致。质量 $m$ 与半径 $a$ 消去，符合量纲和光滑约束性质。小振幅近似 $\\sin\\theta\\approx\\theta$ 时，$\\ddot\\theta+\\omega^2\\theta=0$。\n\n### 切向投影核验\n\n在随圆圈转动的参考系中，科里奥利力与相对速度垂直，沿圆圈切线的分量为零。取沿 $\\theta$ 增大方向的单位切向量 $\\vec e_\\theta$，离心力的切向分量为\n\n$$\nm\\omega^2\\,\\vec r_M\\cdot\\vec e_\\theta\n=-ma\\omega^2\\sin\\theta.\n$$\n\n圆圈光滑，切向没有约束力，故 $ma\\ddot\\theta=-ma\\omega^2\\sin\\theta$，与拉格朗日方程的结果一致。\n\n## 阅卷要点\n\n- 以转动点 $O$ 为固定原点，位置式同时计入圆心和小环的运动。\n- 用绝对速度求动能，保留两个切向速度的交叉项。\n- 分别求拉格朗日方程的两项，确认含相对角速度的混合项抵消。",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "5.1",
+      "title": "用虚功原理求半球碗中的棒长",
+      "prompt": "半径为 $r$ 的光滑半球形碗固定在水平面上。一根均质棒斜靠碗缘，一端在碗内，另一端伸出碗外。在平衡位置，棒在碗内的长度为 $c$。用虚功原理求棒的全长 $L$。",
+      "tags": [
+        "虚功原理",
+        "几何约束",
+        "质心"
+      ],
+      "check": "写出棒长 $L$，使用 `c`、`r` 和 `^`。",
+      "expected": "4*(c^2-2*r^2)/c",
+      "result": "$L=\\dfrac{4(c^2-2r^2)}{c}$。",
+      "judgment": {
+        "correct": "碗内棒长 $c$ 随倾角 $\\alpha$ 的相容虚变分而改变。",
+        "incorrect": "碗的边缘固定，所以虚位移过程中可令 $\\delta c=0$。",
+        "reason": "棒在碗内的部分是弦，满足 $c=2r\\cos\\alpha$，取虚位移时应保持这一关系。"
+      },
+      "categoryId": "5",
+      "figure": "figures/prompt-5.1.svg",
+      "source": {
+        "section": "第五次作业 · 虚功原理",
+        "page": "教材第三章习题 3.1（作业 5.1）",
+        "identity": "70fa95312440ef24d966e89518732b3ff7d0c0d783012f5bacc10b2966edd786"
+      },
+      "variants": [
+        {
+          "id": "common",
+          "solution": "## 已知与求\n\n半径为 $r$ 的光滑半球碗固定在水平面上，均质棒斜靠碗缘。平衡时碗内棒长为 $c$。用虚功原理求棒的全长 $L$。\n\n## 解\n\n取碗的竖直截面，以球心 $O$ 为原点，水平向右、竖直向上为坐标正向。设碗缘接触点为 $B=(r,0)$，棒在碗内的端点为 $A$，棒与水平面的夹角为 $\\alpha$。由 $AB=c$ 得\n\n$$\nA=(r-c\\cos\\alpha,-c\\sin\\alpha).\n$$\n\n点 $A$ 在球面上，故 $(r-c\\cos\\alpha)^2+c^2\\sin^2\\alpha=r^2$。展开并约去 $c>0$，得\n\n$$\nc=2r\\cos\\alpha. \\tag{1}\n$$\n\n取虚位移时，碗内棒长 $c$ 随 $\\alpha$ 改变。质心 $C$ 距端点 $A$ 为 $L/2$，其高度为\n\n$$\ny_C=\\left(\\frac L2-c\\right)\\sin\\alpha\n=\\left(\\frac L2-2r\\cos\\alpha\\right)\\sin\\alpha. \\tag{2}\n$$\n\n碗面光滑，端点 $A$ 的相容虚位移沿球面切向，与支持力垂直。碗缘固定，位于该接触处的棒上质点的瞬时虚位移沿棒，与碗缘支持力垂直。两个约束反力均不做虚功。重力 $m\\vec{g}$ 的虚功满足\n\n$$\n\\delta W_g=-mg\\,\\delta y_C=0.\n$$\n\n对式（2）取虚变分，得\n\n$$\n\\delta y_C=\\left(\\frac L2\\cos\\alpha-2r\\cos 2\\alpha\\right)\\delta\\alpha.\n$$\n\n由于 $\\delta\\alpha$ 任意，括号内的系数为零。由式（1）代入 $\\cos\\alpha=c/(2r)$，得\n\n$$\nL=\\frac{4r\\cos2\\alpha}{\\cos\\alpha}\n=\\frac{4r(2\\cos^2\\alpha-1)}{\\cos\\alpha}\n=\\frac{4(c^2-2r^2)}{c}.\n$$\n\n## 答\n\n$$\n\\boxed{L=\\frac{4(c^2-2r^2)}{c}}.\n$$\n\n棒端严格伸出碗缘时 $L>c$，所以 $c>\\sqrt{8/3}\\,r$。\n\n## 阅卷要点\n\n1. 建立弦长约束 $c=2r\\cos\\alpha$。\n2. 写出质心高度，保留 $c$ 随倾角的变化。\n3. 说明两个光滑约束的反力虚功为零。\n4. 由重力虚功建立平衡条件，消去 $\\alpha$ 后求得棒长。",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "绳悬三球的虚功平衡",
+      "prompt": "两根等长绳从固定点 $O$ 对称悬挂两个相同的光滑球，两个下球共同托住第三个与它们等重的光滑球。两下球之间无接触力。每根悬绳与竖直方向的夹角为 $\\alpha$，上球与任一下球的球心连线与竖直方向的夹角为 $\\beta$。用虚功原理求两角的关系。",
+      "tags": [
+        "虚功原理",
+        "几何约束",
+        "平衡"
+      ],
+      "check": "若 $\\tan\\beta=k\\tan\\alpha$，写出系数 $k$。",
+      "expected": "3",
+      "result": "$\\tan\\beta=3\\tan\\alpha$。",
+      "judgment": {
+        "correct": "总重力势能包含三个球的贡献。",
+        "incorrect": "虚位移时只需计算上球的重力虚功。",
+        "reason": "两个下球的球心高度也随绳角改变，其重力虚功均应计入。"
+      },
+      "categoryId": "5",
+      "figure": "figures/prompt-5.2.svg",
+      "source": {
+        "section": "第五次作业 · 虚功原理",
+        "page": "教材第三章习题 3.4（作业 5.2）",
+        "identity": "0b2f2d91b1d420a4def0fe0ff7defeb5a7c5e4a8188b9cccd832b03518e14375"
+      },
+      "variants": [
+        {
+          "id": "common",
+          "solution": "## 已知与求\n\n两个相同的光滑球由等长绳对称悬挂于固定点 $O$，共同托住一个与它们等重的上球。两下球之间无接触力。设各球质量为 $m$，下球半径为 $a$，上球半径为 $b$。$\\alpha$ 为悬绳与竖直方向的夹角，$\\beta$ 为上下球球心连线与竖直方向的夹角。用虚功原理求两角的关系。\n\n## 解\n\n以 $O$ 为高度零点，竖直向上为正。记 $O$ 到下球球心的距离为 $\\ell$，相切的上下球球心距为 $d=a+b$。由对称性，下球球心到竖直轴的水平距离有两种表示：\n\n$$\n\\ell\\sin\\alpha=d\\sin\\beta. \\tag{1}\n$$\n\n两下球高度均为 $-\\ell\\cos\\alpha$，上球高度为 $-\\ell\\cos\\alpha+d\\cos\\beta$。故总重力势能为\n\n$$\nV=-3mg\\ell\\cos\\alpha+mgd\\cos\\beta. \\tag{2}\n$$\n\n绳不可伸长，张力沿绳向，张力的虚功为零。光滑球之间的作用力大小相等、方向相反，沿两球球心连线。相切约束使球心的相对虚位移在连线方向的分量为零，因此球间作用力的总虚功为零。平衡时 $\\delta W_g=-\\delta V=0$，由式（2）可得\n\n$$\n3mg\\ell\\sin\\alpha\\,\\delta\\alpha-mgd\\sin\\beta\\,\\delta\\beta=0. \\tag{3}\n$$\n\n由式（1）取虚变分，得\n\n$$\n\\ell\\cos\\alpha\\,\\delta\\alpha=d\\cos\\beta\\,\\delta\\beta.\n$$\n\n代入式（3），在图示的非退化构型下有\n\n$$\n3\\sin\\alpha-\\cos\\alpha\\tan\\beta=0.\n$$\n\n## 答\n\n$$\n\\boxed{\\tan\\beta=3\\tan\\alpha}.\n$$\n\n## 阅卷要点\n\n1. 用球心距离的水平投影写出相切约束。\n2. 计算三个球心的高度，在总势能中计入三个球的重力。\n3. 说明张力与球间支持力的总虚功为零。\n4. 对几何约束和势能分别取虚变分，消去虚位移后求出两角关系。",
           "revision": 1
         }
       ]

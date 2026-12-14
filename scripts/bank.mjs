@@ -7,12 +7,23 @@ const categories = [
   { id: "2", name: "质点系力学" },
   { id: "3", name: "刚体力学" },
   { id: "4", name: "转动参考系" },
+  { id: "5", name: "第五次作业 · 虚功原理" },
 ];
-const diagrams = new Set(["3.2", "3.4", "3.30", "4.1", "4.2", "4.10"]);
+const diagrams = new Set([
+  "3.2",
+  "3.4",
+  "3.30",
+  "4.1",
+  "4.2",
+  "4.10",
+  "5.1",
+  "5.2",
+]);
 
 const questions = await Promise.all(
   rows.map(async ({ id, page, ...fields }) => {
     const categoryId = id.split(".")[0];
+    const category = categories.find((c) => c.id === categoryId);
     const names = id === "2.13" ? ["primary", "alternate"] : ["common"];
     const variants = await Promise.all(
       names.map(async (name) => {
@@ -49,10 +60,9 @@ const questions = await Promise.all(
       figure,
       source: {
         section:
-          "第 " +
-          categoryId +
-          " 章 · " +
-          categories.find((c) => c.id === categoryId).name,
+          categoryId === "5"
+            ? category.name
+            : "第 " + categoryId + " 章 · " + category.name,
         page,
         identity: createHash("sha256")
           .update(id + "\n" + fields.prompt)
@@ -63,7 +73,7 @@ const questions = await Promise.all(
   }),
 );
 const bank = {
-  bankVersion: 3,
+  bankVersion: 4,
   categories,
   rules: (await read("sources/rules.md")).trim(),
   questions,

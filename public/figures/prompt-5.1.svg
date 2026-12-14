@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="title description">
+  <title id="title">半球碗与均质棒</title>
+  <desc id="description">碗内端点 A、碗缘接触点 B、质心 C、球心 O 与棒的倾角。</desc>
+  <style>
+    text { fill: #243944; font: italic 20px Georgia, serif; }
+    .guide { fill: none; stroke: #73868f; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .outline { fill: #f2f6f8; stroke: #315369; stroke-width: 3; }
+    .angle { fill: none; stroke: #b4232c; stroke-width: 2; }
+    .point { fill: #315369; }
+  </style>
+  <path class="outline" d="M 90 165 A 140 140 0 0 0 370 165 Z"/>
+  <path class="guide" d="M 140 272 L 230 165 H 443"/>
+  <path d="M 140 272 L 500 104" stroke="#b4232c" stroke-width="7" stroke-linecap="round"/>
+  <path class="angle" d="M 413 165 A 43 43 0 0 0 409 147"/>
+  <circle class="point" cx="140" cy="272" r="4"/>
+  <circle class="point" cx="370" cy="165" r="4"/>
+  <circle class="point" cx="320" cy="188" r="4"/>
+  <circle class="point" cx="230" cy="165" r="4"/>
+  <text x="114" y="291">A</text>
+  <text x="376" y="190">B</text>
+  <text x="317" y="214">C</text>
+  <text x="216" y="150">O</text>
+  <text x="291" y="152">r</text>
+  <text x="237" y="245">c</text>
+  <text x="417" y="155">α</text>
+</svg>

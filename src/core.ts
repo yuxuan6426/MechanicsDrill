@@ -161,11 +161,11 @@ export const initial = (): State => ({
 export const STORAGE = "mechanicsdrill.v1";
 export function restoreState(saved: State): State {
   if (saved.bank.bankVersion >= bank.bankVersion) return saved;
-  // Versions 1 and 2 shipped before Chapter 4 was added.
-  const expected =
-    saved.bank.bankVersion < 3
-      ? bank.questions.filter((q) => q.categoryId !== "4")
-      : bank.questions;
+  // Versions 1–2 include Chapters 2–3. Version 3 also includes Chapter 4.
+  const lastChapter = saved.bank.bankVersion < 3 ? 3 : 4;
+  const expected = bank.questions.filter(
+    (q) => Number(q.categoryId) <= lastChapter,
+  );
   const bundled =
     saved.bank.questions.length === expected.length &&
     saved.bank.questions.every((q) =>

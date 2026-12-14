@@ -8,7 +8,7 @@
 
 ## Practice
 
-The bank includes 16 adapted exercises from the fifth edition of *Theoretical Mechanics* by Zhou Yanbai. Six cover systems of particles, seven cover rigid bodies, and three cover rotating reference frames. Filter by chapter, topic, or study status and choose source order, weighted random order, or unlimited practice.
+The bank includes 18 exercises adapted from the fifth edition of *Theoretical Mechanics* by Zhou Yanbai. Six cover systems of particles, seven cover rigid bodies, three cover rotating reference frames, and two apply virtual work in Assignment 5. Filter by chapter, topic, or study status and choose source order, weighted random order, or unlimited practice.
 
 | Mode | How it works |
 | --- | --- |
