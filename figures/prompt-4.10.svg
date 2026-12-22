@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 309" role="img" aria-labelledby="title">
+  <title id="title">小环 M 在绕固定点 O 转动的圆圈上滑动，CM 与 OC 的夹角为 θ</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#365c88"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#182e48" stroke-width="2.3">
+    <circle cx="151" cy="166" r="110" fill="#edf3f9"/>
+    <path d="M151 166l25-107"/>
+    <path d="M63 232L263 82" stroke="#586c84" stroke-width="1.7" stroke-dasharray="6 4"/>
+  </g>
+  <g stroke="#365c88" fill="none" stroke-width="1.6">
+    <path d="M63 232V30" marker-end="url(#arrow)"/>
+    <path d="M63 232h293" marker-end="url(#arrow)"/>
+    <path d="M294 168A143 143 0 0 0 278 100" marker-end="url(#arrow)"/>
+    <path d="M107 232a44 44 0 0 0-9-27m82-61a36 36 0 0 0-21-13"/>
+  </g>
+  <g fill="#182e48" font-family="serif" font-size="18" font-style="italic">
+    <circle cx="63" cy="232" r="3.7"/><circle cx="151" cy="166" r="3.7"/><circle cx="176" cy="59" r="3.7"/>
+    <text x="41" y="250">O</text><text x="132" y="163">C</text><text x="191" y="60">M (x, y)</text>
+    <text x="72" y="34">y</text><text x="344" y="254">x</text><text x="111" y="220">ωt</text>
+    <text x="179" y="127">θ</text><text x="144" y="108">a</text><text x="304" y="128">ω</text>
+  </g>
+</svg>

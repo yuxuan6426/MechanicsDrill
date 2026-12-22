@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一根细链，两种推导</title>
+<meta name="description" content="从半条链垂在桌边开始，画出质量分布，自己列式。按题号调出课堂题面，写完后只看需要的那一种解法。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" d="M2 11h20v20M5 15h13v13"/><path stroke="var(--accent)" stroke-width="3" stroke-dasharray="3 2" d="M10 5h17v17"/><circle fill="var(--accent)" cx="27" cy="25" r="2.6"/></svg><span>MechanicsDrill</span></a>
+<div class="links"><a href="#slide"><span lang="zh-CN" class="zh">滑链实验</span><span lang="en" class="en">Slide</span></a><a href="#routes"><span lang="zh-CN" class="zh">两种解法</span><span lang="en" class="en">Compare</span></a><a href="#find"><span lang="zh-CN" class="zh">按题号查找</span><span lang="en" class="en">Exercises</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/MechanicsDrill" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section id="slide" class="shell split breath mhero">
+ <div>
+  <span class="eyebrow"><span lang="zh-CN" class="zh">理论力学　/　第 2.13 题</span><span lang="en" class="en">Mechanics　/　Problem 2.13</span></span>
+  <h1><span lang="zh-CN" class="zh">一根细链，</span><span lang="en" class="en">One chain.</span><br><span lang="zh-CN" class="zh">两种推导</span><span lang="en" class="en">Two approaches.</span></h1>
+  <p class="lede"><span lang="zh-CN" class="zh">一根均匀细链有一半垂在光滑桌边。松手之后，链尾刚滑到桌边时有多快？在 MechanicsDrill 里先拖动细链看质心，再动笔。算完一遍，换一种方法检验。</span><span lang="en" class="en">Half a uniform chain hangs over a smooth table edge. How fast is it moving when the tail reaches the edge? Move the chain in MechanicsDrill, sketch the motion and check your reasoning with a second method.</span></p>
+  <div class="actions"><a href="../?q=2.13" class="cta primary"><span lang="zh-CN" class="zh">打开原题</span><span lang="en" class="en">Open 2.13</span> ↗</a><a class="cta" href="#routes"><span lang="zh-CN" class="zh">选一种解法</span><span lang="en" class="en">Compare methods</span></a></div>
+  <button class="textlink" data-prompt="2.13"><span lang="zh-CN" class="zh">复制给 AI，先只出题</span><span lang="en" class="en">Ask an assistant for the problem only</span></button>
+ </div>
+ <figure id="edge" class="cross">
+  <div class="line"><strong><span lang="zh-CN" class="zh">细链滑落</span><span lang="en" class="en">Sliding chain</span></strong><span class="mono">x₀ = ℓ / 2</span></div>
+  <div class="sheet">
+   <svg viewBox="0 0 492 344" role="img" data-label="拖动滑块，观察两处质心随下垂长度移动|Use the slider to compare two centres of mass">
+    <g fill="none" stroke="var(--ink)" stroke-width="2">
+     <path d="M20 63H257V321M20 73H247V321"/>
+     <path stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 6" d="M262 58H454 M262 308H454 M262 183H454"/>
+     <path id="horizontal" d="M137 29H262M137 23v12M262 23v12" stroke-width="1.5"/>
+     <path id="vertical" d="M334 58V183M327 58h14M327 183h14" stroke-width="1.5"/>
+     <path id="bodyChain" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray=".5 9"/>
+     <path id="bodyWire" stroke="var(--accent)" stroke-width="2.5"/>
+     <path id="guideCm" stroke="var(--blue)" stroke-dasharray="4 4" stroke-width="1.5"/>
+    </g>
+    <g fill="var(--ink)" font-family="var(--mono)" font-size="19">
+     <text id="onTable" text-anchor="end" x="117" y="35">ℓ − x</text>
+     <text x="348" id="vertX" y="122" font-size="22">x</text>
+     <text x="464" y="48" text-anchor="end">0</text><text x="464" y="174" text-anchor="end">ℓ / 2</text>
+     <text x="464" y="299" text-anchor="end">ℓ</text>
+    </g>
+    <circle id="tail" cy="58" r="6.5" fill="var(--accent)"/>
+    <circle id="endPoint" cx="262" r="5" fill="var(--accent)"/>
+    <rect id="segment" x="255" width="14" height="14" fill="var(--ink)" stroke="var(--paper)" stroke-width="1.7"/>
+    <circle id="mass" r="10.8" fill="none" stroke="var(--blue)" stroke-width="3.7"/>
+    <path d="M52 244v51m-7-9 7 9 7-9" fill="none" stroke="var(--ink)" stroke-width="2.1"/>
+    <text x="69" y="274" fill="currentColor" font-family="var(--mono)" font-size="21">g</text>
+   </svg>
+  </div>
+  <figcaption>
+   <div class="line"><label for="length"><span lang="zh-CN" class="zh">下垂长度</span><span lang="en" class="en">Hanging length</span></label><output id="position" class="mono"></output></div>
+   <input id="length" type="range" min="50" max="100" value="50" step="1">
+   <div class="line presets"><button id="start"><span lang="zh-CN" class="zh">半条下垂</span><span lang="en" class="en">Half over</span></button><button id="play"><span lang="zh-CN" class="zh">松手试试</span><span lang="en" class="en">Release</span></button><button id="end"><span lang="zh-CN" class="zh">链尾到边</span><span lang="en" class="en">Tail at edge</span></button></div>
+  </figcaption>
+ </figure>
+</section>
+<section class="massbar tint">
+ <div class="shell metrics">
+  <div><h2><span lang="zh-CN" class="zh">谁下降得更快？</span><span lang="en" class="en">Which falls faster?</span></h2><p><span lang="zh-CN" class="zh">桌面为零点，向下量深度。两处标记什么时候重合？</span><span lang="en" class="en">Read depths from the tabletop. When do the markers coincide?</span></p></div>
+  <div><span class="marker ring"></span><span lang="zh-CN" class="zh">整条链的质心</span><span lang="en" class="en">Whole-chain centre</span><strong id="allCm"></strong></div>
+  <div><span class="marker"></span><span lang="zh-CN" class="zh">下垂段的质心</span><span lang="en" class="en">Hanging centre</span><strong id="hangingCm"></strong></div>
+ </div>
+</section>
+<section id="routes" class="shell breath">
+ <div class="end-title">
+  <div><span class="eyebrow"><span lang="zh-CN" class="zh">对照解题思路</span><span lang="en" class="en">Compare your reasoning</span></span><h2><span lang="zh-CN" class="zh">哪一段在做功，哪一段在动？</span><span lang="en" class="en">What does work? What moves?</span></h2></div>
+  <p><span lang="zh-CN" class="zh">先在纸上写出一个方程，再选一条路核对。保留当前的下垂长度，比较两种方法在同一位置算出的量。</span><span lang="en" class="en">Write one equation on paper. Choose a method to check it. Keep the chain in place to compare both methods at the same position.</span></p>
+ </div>
+ <div class="modes">
+  <button id="dyn"><span class="mono">01　/　F</span><strong><span lang="zh-CN" class="zh">沿链列牛顿方程</span><span lang="en" class="en">Apply Newton’s law</span></strong><span lang="zh-CN" class="zh">从每一小段受到的切向力出发</span><span lang="en" class="en">Start from the tangential force on each link</span></button>
+  <button id="eng"><span class="mono">02　/　E</span><strong><span lang="zh-CN" class="zh">比较初末态机械能</span><span lang="en" class="en">Compare mechanical energy</span></strong><span lang="zh-CN" class="zh">用同一个零势面计算势能差</span><span lang="en" class="en">Use a common zero for potential energy</span></button>
+ </div>
+ <div id="result" hidden>
+  <div><p id="methodText"></p><button id="seeMethod" class="textlink"></button></div>
+  <div><b class="mono" id="formula"></b><output id="answer"></output><a href="#slide"><span lang="zh-CN" class="zh">改变位置再算</span><span lang="en" class="en">Move the chain</span> ↑</a></div>
+ </div>
+ <div class="line more"><p><strong><span lang="zh-CN" class="zh">换一道题检验方法</span><span lang="en" class="en">Try a new constraint</span></strong><span lang="zh-CN" class="zh">　教材 3.1 和作业 5.1 都研究碗中的均质棒。先画受力图，再按作业要求换用虚功原理。</span><span lang="en" class="en">　Problems 3.1 and 5.1 study a rod in a bowl. Draw the forces, then revisit it with virtual work.</span></p>
+ <div><a href="../?q=3.1"><span lang="zh-CN" class="zh">静力平衡</span><span lang="en" class="en">Equilibrium</span> 3.1 ↗</a><a href="../?q=5.1"><span lang="zh-CN" class="zh">虚功原理</span><span lang="en" class="en">Virtual work</span> 5.1 ↗</a></div></div>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">离线查题与复习</span><span lang="en" class="en">Offline study</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找题目</span><span lang="en" class="en">Find a question</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/MechanicsDrill">README</a></p></noscript>
+</body></html>

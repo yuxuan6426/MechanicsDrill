@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" role="img" aria-labelledby="title">
+  <title id="title">等腰直角三角形 OAB 绕 O 顺时针转动，P 由 A 沿 AB 向 B 运动</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#365c88"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#182e48" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M73 225H264V34Z" fill="#edf3f9"/>
+    <path d="M245 225v-19h19" stroke-width="1.4"/>
+    <path d="M59 252l14-23 14 23zm-8 0h46m-37 0-6 8m16-8-6 8m16-8-6 8m16-8-6 8" stroke="#586c84" stroke-width="1.5"/>
+    <circle cx="73" cy="225" r="4" fill="#fff"/>
+    <circle cx="264" cy="123" r="4" fill="#182e48"/>
+  </g>
+  <g stroke="#365c88" fill="none" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M89 176A52 52 0 0 1 122 243"/>
+    <path d="M290 129v42"/>
+  </g>
+  <g stroke="#586c84" stroke-width="1.2">
+    <path d="M319 34v191m-6-191h12m-12 191h12"/>
+  </g>
+  <g fill="#182e48" font-family="serif" font-size="19" font-style="italic">
+    <text x="49" y="225">O</text><text x="255" y="26">A</text><text x="255" y="249">B</text>
+    <text x="277" y="117">P</text><text x="327" y="138">b</text><text x="133" y="239">ω</text>
+  </g>
+</svg>

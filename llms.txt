@@ -1,0 +1,16 @@
+# MechanicsDrill · 理论力学
+
+> Start with half the chain hanging over the edge. Sketch the mass distribution, write your equations and open just one derivation when ready.
+
+- [Practice](https://yuxuan6426.github.io/MechanicsDrill/)
+- [Guide](https://yuxuan6426.github.io/MechanicsDrill/guide/)
+- [Repository](https://github.com/yuxuan6426/MechanicsDrill)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/MechanicsDrill/main/AGENTS.md)
+- [Examples](https://yuxuan6426.github.io/MechanicsDrill/agent.json)
+- [Answer-free index](https://yuxuan6426.github.io/MechanicsDrill/questions.json)
+- [Index schema](https://yuxuan6426.github.io/MechanicsDrill/questions.schema.json)
+- [Sources](https://github.com/yuxuan6426/MechanicsDrill/blob/main/docs/workspace.md)
+- [Detailed retrieval rules](https://yuxuan6426.github.io/MechanicsDrill/llms-full.txt)
+
+Use Node.js 24 in the checkout. No installation. Run node cli.mjs show 2.13 for the prompt only.
+先取题面与出处。用户指定解法后再取相应解答。不要读取学习记录或私人材料。
