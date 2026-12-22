@@ -24,6 +24,8 @@ When you are ready, run `node cli.mjs show 2.13 energy` to read just the **Energ
 
 [Lookup and citations](docs/agent.en.md) · [agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [Problem index](public/questions.json)
 
+When another tab has saved a newer draft, export the unsaved data from the older tab before refreshing it. This keeps both versions available.
+
 **A theoretical mechanics drill for written exams. Work out the equations on paper, then compare your derivation.**
 
 ![Overview of the training modes and chapter directory](docs/assets/overview.png)

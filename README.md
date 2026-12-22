@@ -24,6 +24,8 @@ node cli.mjs show 2.13
 
 [命令与出处](docs/agent.md) · [agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [题目目录](public/questions.json)
 
+同时打开多个标签页时，旧标签页会在保存前检查本地记录。看到冲突提示，请先导出本页数据，再刷新读取较新的记录。
+
 **理论力学考前训练。先在纸上列式，再对照规范推导。**
 
 ![MechanicsDrill 的总览、训练入口和章节题库](docs/assets/overview.png)

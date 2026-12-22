@@ -31,7 +31,6 @@ import {
   importData,
   replaceBank,
   initial,
-  STORAGE,
   compare,
   submitAnswer,
   correctionHint,
@@ -161,7 +160,7 @@ const defaults: Config = {
   length: 10,
 };
 function App() {
-  const { state: s, update, error } = useStore();
+  const { state: s, update, error, damagedRaw, clearDamaged } = useStore();
   const [page, setPage] = useState(
     s.session && !s.session.finished ? "drill" : "overview",
   );
@@ -1043,7 +1042,9 @@ function App() {
                           true,
                         );
                         setPending(null);
-                        setMessage("导入完成。");
+                        setMessage(
+                          "已读入本页，请确认没有保存警告再关闭页面。",
+                        );
                       }}
                     >
                       确认导入
@@ -1068,13 +1069,13 @@ function App() {
               >
                 重置练习数据
               </button>
-              {error && (
+              {damagedRaw !== null && (
                 <div className="actions">
                   <button
                     onClick={() =>
                       download(
                         "mechanicsdrill-original-storage.json",
-                        localStorage.getItem(STORAGE) || "",
+                        damagedRaw,
                       )
                     }
                   >
@@ -1087,8 +1088,7 @@ function App() {
                           "请先导出原始数据。确认清除损坏存储并重新加载？",
                         )
                       ) {
-                        localStorage.removeItem(STORAGE);
-                        location.reload();
+                        clearDamaged();
                       }
                     }}
                   >
