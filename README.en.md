@@ -1,8 +1,30 @@
-# MechanicsDrill
+[简体中文](README.md) · [Practice](https://yuxuan6426.github.io/MechanicsDrill/) · [Study guide](https://yuxuan6426.github.io/MechanicsDrill/guide/?lang=en) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-en-dark.svg">
+  <img src="docs/reuse/cover-en-light.svg" width="100%" alt="Theoretical mechanics · 2.13">
+</picture>
+
+# One sliding chain, two derivations
+
+Locate the hanging segment’s centre of mass before choosing your method. [Open 2.13](https://yuxuan6426.github.io/MechanicsDrill/?q=2.13) · [Interactive guide](https://yuxuan6426.github.io/MechanicsDrill/guide/?lang=en)
+
+## Ask an agent for a problem
+
+> Use an existing checkout of https://github.com/yuxuan6426/MechanicsDrill or clone into a permanent `D:/Study/MechanicsDrill` or `~/Study/MechanicsDrill`. Preserve local changes. Read AGENTS.md and run `node cli.mjs show 2.13` at the root with Node.js 24. Show the problem, figure paths and source only. Wait for my attempt. Do not access study records or private files. Report the command and any error.
+
+Lookup works offline without installing the app. Find the exercise, then request the prompt.
+
+```sh
+node cli.mjs search "sliding chain"
+node cli.mjs show 2.13
+```
+
+When you are ready, run `node cli.mjs show 2.13 energy` to read just the **Energy**.
+
+[Lookup and citations](docs/agent.en.md) · [agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [Problem index](public/questions.json)
 
 **A theoretical mechanics drill for written exams. Work out the equations on paper, then compare your derivation.**
-
-[Open the app](https://yuxuan6426.github.io/MechanicsDrill/) · [Sources and workspace](docs/workspace.md) · [简体中文](README.md)
 
 ![Overview of the training modes and chapter directory](docs/assets/overview.png)
 

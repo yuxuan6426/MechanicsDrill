@@ -1,8 +1,30 @@
-# MechanicsDrill
+[English](README.en.md) · [练习](https://yuxuan6426.github.io/MechanicsDrill/) · [查题指南](https://yuxuan6426.github.io/MechanicsDrill/guide/) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="理论力学 · 2.13">
+</picture>
+
+# 一根细链，两种推导
+
+先判断下垂段的重心，再决定沿链列式还是比较两端的势能。 [打开 2.13](https://yuxuan6426.github.io/MechanicsDrill/?q=2.13) · [交互指南](https://yuxuan6426.github.io/MechanicsDrill/guide/)
+
+## 把题号交给 AI 助手
+
+> 用 https://github.com/yuxuan6426/MechanicsDrill 的现有副本。首次克隆时使用固定目录 `D:/Study/MechanicsDrill` 或 `~/Study/MechanicsDrill`。保留已有改动，先读 AGENTS.md，在仓库根目录用 Node.js 24 运行 `node cli.mjs show 2.13`。只给题面、题图路径和出处，等我作答。不要读取学习记录或私人材料。附实测命令，无法执行就说明原因。
+
+本地查题无需安装网页依赖。以下命令先检索，再读取题面。
+
+```sh
+node cli.mjs search "sliding chain"
+node cli.mjs show 2.13
+```
+
+需要核对时，用 `node cli.mjs show 2.13 energy` 单独读取 **机械能守恒**。
+
+[命令与出处](docs/agent.md) · [agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [题目目录](public/questions.json)
 
 **理论力学考前训练。先在纸上列式，再对照规范推导。**
-
-[在线练习](https://yuxuan6426.github.io/MechanicsDrill/) · [题源与工作区](docs/workspace.md) · [English](README.en.md)
 
 ![MechanicsDrill 的总览、训练入口和章节题库](docs/assets/overview.png)
 

@@ -1,7 +1,7 @@
 import { Overview } from "./Overview";
 import { StatsDetails } from "./StatsDetails";
 import { createRoot } from "react-dom/client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   BookOpen,
   ArrowRight,
@@ -166,8 +166,33 @@ function App() {
     s.session && !s.session.finished ? "drill" : "overview",
   );
   const [config, setConfig] = useState<Config>(defaults);
-  const [detail, setDetail] = useState<Question | null>(null);
-  const [message, setMessage] = useState("");
+  const [requested] = useState(() =>
+    new URL(location.href).searchParams.get("q"),
+  );
+  const [detail, setDetail] = useState<Question | null>(() =>
+    requested
+      ? (initial().bank.questions.find((item) => item.id === requested) ?? null)
+      : null,
+  );
+  function closeDetail() {
+    setDetail(null);
+    const url = new URL(location.href);
+    if (url.searchParams.has("q")) {
+      url.searchParams.delete("q");
+      history.replaceState(history.state, "", url);
+    }
+  }
+  useEffect(() => {
+    if (!detail) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeDetail();
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [detail]);
+  const [message, setMessage] = useState(
+    requested && !detail ? "公开题库没有这个题号，请在查题指南中选择。" : "",
+  );
   const [search, setSearch] = useState("");
   const [wrongMode, setWrongMode] = useState(false);
   const [pending, setPending] = useState<ReturnType<typeof importData> | null>(
@@ -197,7 +222,7 @@ function App() {
       return;
     update(() => n);
     setPage("drill");
-    setDetail(null);
+    closeDetail();
     setMessage("");
   }
   const accuracy = st.attempts
@@ -342,6 +367,9 @@ function App() {
               <option value="alternate">备选解法</option>
             </select>
           </label>
+          <a className="lookup-link" href={import.meta.env.BASE_URL + "guide/"}>
+            查题与 Agent 指南 ↗
+          </a>
         </header>
         {error && (
           <div role="alert" className="alert">
@@ -1074,7 +1102,7 @@ function App() {
         <footer>MechanicsDrill · 理论力学训练</footer>
       </main>
       {detail && (
-        <div className="modal-backdrop" onClick={() => setDetail(null)}>
+        <div className="modal-backdrop" onClick={closeDetail}>
           <section
             role="dialog"
             aria-modal="true"
@@ -1082,26 +1110,36 @@ function App() {
             className="modal"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="modal-close" onClick={() => setDetail(null)}>
+            <button autoFocus className="modal-close" onClick={closeDetail}>
               关闭 ×
             </button>
             <small>{detail.id}</small>
             <Prompt q={detail} />
+            <p className="lookup-source">
+              {detail.source.section} · {detail.source.page}
+            </p>
             <details className="explanation">
               <summary>查看参考答案</summary>
               <Reference q={detail} profile={s.settings.profile} />
             </details>
-            <button
-              className="primary"
-              onClick={() =>
-                launch(
-                  { ...defaults, profile: s.settings.profile, length: 1 },
-                  detail.id,
-                )
-              }
-            >
-              练习这一题
-            </button>
+            {s.bank.questions.some(
+              (item) =>
+                item.id === detail.id &&
+                item.source.identity === detail.source.identity &&
+                item.prompt === detail.prompt,
+            ) && (
+              <button
+                className="primary"
+                onClick={() =>
+                  launch(
+                    { ...defaults, profile: s.settings.profile, length: 1 },
+                    detail.id,
+                  )
+                }
+              >
+                练习这一题
+              </button>
+            )}
           </section>
         </div>
       )}

@@ -1,0 +1,39 @@
+{
+  "site": "https://yuxuan6426.github.io/MechanicsDrill/",
+  "questions": "sources/questions.json",
+  "methods": {
+    "default": {
+      "solution": {
+        "path": "sources/solutions/{id}.md"
+      }
+    },
+    "2.13": {
+      "dynamics": {
+        "path": "sources/solutions/2.13.md"
+      },
+      "energy": {
+        "path": "sources/solutions/2.13-energy.md"
+      }
+    }
+  },
+  "titles": {
+    "2.1": "Centroid of a circular sector",
+    "2.3": "Throwing a mass backward at the top of a jump",
+    "2.5": "Angular momentum of a spinning disc",
+    "2.8": "Oblique elastic collision of equal masses",
+    "2.13": "Sliding chain over a smooth table edge",
+    "2.16": "Falling raindrop with variable mass",
+    "3.1": "Uniform rod in a hemispherical bowl",
+    "3.2": "Rod against a wall and a corner",
+    "3.4": "Equilibrium of three suspended balls",
+    "3.5": "Ladder on a rough floor against a rough wall",
+    "3.9": "Radius of gyration of a cube about a body diagonal",
+    "3.10": "Stopping a disc on a rough surface",
+    "3.30": "Top point of a rolling wheel",
+    "4.1": "Velocity and acceleration on a rotating triangle",
+    "4.2": "Constant absolute speed on a rotating line",
+    "4.10": "Bead on a rotating hoop",
+    "5.1": "Virtual work for a rod in a hemispherical bowl",
+    "5.2": "Virtual work for three suspended balls"
+  }
+}

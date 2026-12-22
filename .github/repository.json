@@ -1,0 +1,17 @@
+{
+  "repository": "yuxuan6426/MechanicsDrill",
+  "homepage": "https://yuxuan6426.github.io/MechanicsDrill/",
+  "description": "理论力学纸笔训练与离线查题，按题源核对向量、受力和推导。Classical mechanics exercises with source citations and two methods for the sliding chain.",
+  "topics": [
+    "classical-mechanics",
+    "physics-education",
+    "practice-exercises",
+    "spaced-repetition",
+    "typescript",
+    "rigid-body-dynamics",
+    "virtual-work",
+    "mechanics",
+    "offline-first",
+    "github-pages"
+  ]
+}
