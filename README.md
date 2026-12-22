@@ -7,7 +7,7 @@
 
 # 一根细链，两种推导
 
-先判断下垂段的重心，再决定沿链列式还是比较两端的势能。 [打开 2.13](https://yuxuan6426.github.io/MechanicsDrill/?q=2.13) · [交互指南](https://yuxuan6426.github.io/MechanicsDrill/guide/)
+从半条细链垂在桌边开始。拖动滑块，分别标出下垂段和整条链的质心。画好受力图或写出势能差后，按需展开一种推导。 [打开 2.13](https://yuxuan6426.github.io/MechanicsDrill/?q=2.13) · [交互指南](https://yuxuan6426.github.io/MechanicsDrill/guide/)
 
 ## 把题号交给 AI 助手
 
@@ -57,7 +57,7 @@ npm ci
 npm run dev
 ~~~
 
-打开 [本地站点](http://127.0.0.1:5173/MechanicsDrill/)。修改题目和解答后运行 `npm run bank`，再执行 `npm run lint`、`npm test`、`npm run build`。GitHub Actions 构建 `dist/` 并发布到 Pages。
+打开 [本地站点](http://127.0.0.1:5173/MechanicsDrill/)。修改题源后执行 `npm run bank`、`npm run agent:sync` 与 `npm run verify`。主分支检查题库与应用，站点单独从 [gh-pages](https://github.com/yuxuan6426/MechanicsDrill/tree/gh-pages) 发布。
 
 ~~~mermaid
 flowchart LR

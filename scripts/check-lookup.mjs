@@ -10,7 +10,6 @@ const json = (data) => JSON.stringify(data, null, 2) + "\n";
 const index = { bankVersion: version, count: items.length, items };
 const generated = {
   "public/questions.json": json(index),
-  "public/guide/entries.js": "window.ENTRIES = " + json(items).trim() + ";\n",
 };
 for (const rel of ["llms.txt", "llms-full.txt", "agent.json"])
   generated["public/" + rel] = read(rel);
@@ -88,8 +87,6 @@ for (const args of [
 if (process.argv.includes("--dist")) {
   for (const rel of Object.keys(generated))
     assert.equal(read("dist/" + rel.slice(7)), read(rel));
-  for (const rel of ["index.html", "app.js", "styles.css", "course.js"])
-    assert.equal(read("dist/guide/" + rel), read("public/guide/" + rel));
 }
 console.log(
   "Verified " +

@@ -11,6 +11,6 @@
 
 ## Maintain
 
-Retain existing IDs, original editions, progress, backups, the `mechanicsdrill.v1` key and the practice homepage. Read [course notes](docs/workspace.md). Update authored sources first. Match every public ID to a title in `sources/lookup.json`. Keep solution methods tied to their Markdown files. Run `npm ci`, `npm run bank`, `npm run agent:sync` and `npm run verify`. Inspect generated diffs and check the guide, question links and browser recovery flow before publishing.
+Retain existing IDs, original editions, progress, backups, the `mechanicsdrill.v1` key and the practice homepage. Read [course notes](docs/workspace.md). Update authored sources first. Match every public ID to a title in `sources/lookup.json`. Keep solution methods tied to their Markdown files. Run `npm ci`, `npm run bank`, `npm run agent:sync` and `npm run verify`. Inspect generated diffs and check the guide, question links and browser recovery flow before publishing. CI checks this branch. Keep the published app and product page on the separate [gh-pages branch](https://github.com/yuxuan6426/MechanicsDrill/tree/gh-pages). After verification, update its root from the contents of `dist/`, preserving `guide/`, license files and `.nojekyll`. Run `node scripts/guide-index.mjs` in the source checkout and save stdout as UTF-8 in `guide/entries.js` on the site branch. Test the guide and question links there.
 
 代码采用 MIT 许可。教材内容保留原有权利，公开题图为自绘示意。 MIT for code. Textbook rights are retained. Public diagrams are original drawings.

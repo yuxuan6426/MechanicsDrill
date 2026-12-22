@@ -366,8 +366,15 @@ function App() {
               <option value="alternate">备选解法</option>
             </select>
           </label>
-          <a className="lookup-link" href={import.meta.env.BASE_URL + "guide/"}>
-            查题与 Agent 指南 ↗
+          <a
+            className="lookup-link"
+            href={
+              location.hostname === "yuxuan6426.github.io"
+                ? import.meta.env.BASE_URL + "guide/"
+                : "https://yuxuan6426.github.io/MechanicsDrill/guide/"
+            }
+          >
+            试滑链 · 查题 ↗
           </a>
         </header>
         {error && (

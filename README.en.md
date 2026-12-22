@@ -7,7 +7,7 @@
 
 # One sliding chain, two derivations
 
-Locate the hanging segment’s centre of mass before choosing your method. [Open 2.13](https://yuxuan6426.github.io/MechanicsDrill/?q=2.13) · [Interactive guide](https://yuxuan6426.github.io/MechanicsDrill/guide/?lang=en)
+Slide the chain over the edge. Compare the centre of mass of the hanging segment with that of the entire chain. Sketch the forces or write down the potential energy change before opening a derivation. [Open 2.13](https://yuxuan6426.github.io/MechanicsDrill/?q=2.13) · [Interactive guide](https://yuxuan6426.github.io/MechanicsDrill/guide/?lang=en)
 
 ## Ask an agent for a problem
 
@@ -57,6 +57,6 @@ npm ci
 npm run dev
 ~~~
 
-Open the [local site](http://127.0.0.1:5173/MechanicsDrill/). After editing question or solution sources, run `npm run bank`, `npm run lint`, `npm test`, and `npm run build`. GitHub Actions builds and deploys `dist/` to Pages.
+Open the [local site](http://127.0.0.1:5173/MechanicsDrill/). After editing question or solution sources, run `npm run bank`, `npm run agent:sync` and `npm run verify`. CI checks the app. Publish it and the interactive guide from [gh-pages](https://github.com/yuxuan6426/MechanicsDrill/tree/gh-pages).
 
 The interface and practice workflow are based on [PhysDrill](https://github.com/yuxuan6426/PhysDrill). The application code is available under the [MIT license](LICENSE). See the [workspace notes](docs/workspace.md) for the textbook reference and figure provenance.

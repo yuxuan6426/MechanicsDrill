@@ -20,4 +20,4 @@
 - [public/figures/](../public/figures/) 存学习示意图。第二章示意图和第三章受力图来自本地整理材料中的自绘 SVG，3.2、3.4、3.30 、第四章三题及第五次作业两题的题面示意图为本项目绘制。
 - [scripts/bank.mjs](../scripts/bank.mjs) 生成可重复构建的题库，并检查解答中的粗体数学命令与图像路径。
 - [src/](../src/) 实现训练会话、订正、错题、复习计划、统计与备份。界面及状态机制来自本账号下的 [PhysDrill](https://github.com/yuxuan6426/PhysDrill/tree/11107350f73f088305f1881619d847162b210c0c)，题库及判定逻辑按理论力学习题适配。
-- [GitHub Pages 工作流](../.github/workflows/pages.yml) 对主分支做题库一致性检查、格式检查、测试和构建，再部署到项目子路径。
+- [练习站检查](../.github/workflows/pages.yml)在主分支核对题库一致性、格式、测试和构建。验收后把 `dist/` 内容同步到独立的 `gh-pages` 分支根目录，保留 `guide/`、许可与 `.nojekyll`。从源码目录运行 `node scripts/guide-index.mjs`，将输出按 UTF-8 保存到发布分支的 `guide/entries.js`。检查 2.13 的两种解法与练习跳转。
